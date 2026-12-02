@@ -6,6 +6,7 @@ include(cmake/CcpTargetConfigurations.cmake)
 include(cmake/CcpDocsGenerator.cmake)
 include(cmake/CcpPackageConfigHelpers.cmake)
 include(cmake/CcpBuildConfigurations.cmake)
+include(cmake/CcpVersionInfo.cmake)
 
 ccp_add_library(geo2 SHARED)
 
@@ -21,6 +22,7 @@ target_sources(geo2 PRIVATE
 )
 
 set_target_properties(geo2 PROPERTIES OUTPUT_NAME "_geo2")
+ccp_add_version_header(geo2 NAME geo2)
 
 
 if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
@@ -35,6 +37,8 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
                 LIBRARY DESTINATION lib/${CCP_PLATFORM}/${CCP_ARCHITECTURE}/${CCP_TOOLSET}/
                 RUNTIME DESTINATION bin/${CCP_PLATFORM}/${CCP_ARCHITECTURE}/${CCP_TOOLSET}/
         )
+        # Install rule for the generated version header
+        install(FILES ${CARBON_GEO2_VERSION_HEADER} DESTINATION include)
         # Install python packages
         install(DIRECTORY python/ DESTINATION python
                 FILES_MATCHING
@@ -50,6 +54,8 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
             LIBRARY DESTINATION lib/
             RUNTIME DESTINATION bin/
         )
+        # Install rule for the generated version header
+        install(FILES ${CARBON_GEO2_VERSION_HEADER} DESTINATION include)
 
         # Install python packages
         install(DIRECTORY python/ DESTINATION bin/python

@@ -4,6 +4,7 @@
 #include <Python.h>
 #include "Vector.h"
 #include "Util.h"
+#include "carbon_geo2_version.h"
 #include <algorithm>
 #include <limits>
 #include <cstdint>
@@ -4509,6 +4510,12 @@ __attribute__((visibility("default")))
 	PyModule_AddObject( module, "Vector", (PyObject *)&Vector_Type );
 	Py_INCREF( &VectorD_Type );
 	PyModule_AddObject( module, "VectorD", (PyObject *)&VectorD_Type );
+
+	if ( PyModule_AddStringConstant( module, "__version__", CARBON_GEO2_VERSION ) < 0 )
+	{
+		Py_DECREF( module );
+		return nullptr;
+	}
 
 	return module;
 }
